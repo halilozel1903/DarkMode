@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dark Mode</string>
+    <string name="headline">Açıktan koyuya tek dokunuş</string>
+    <string name="subtitle">Uygulama seçimini hatırlar ve duvar kâğıdının renklerini kullanır.</string>
+    <string name="active_theme">Şu an: %1$s</string>
+    <string name="choose_theme">Tema</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_light_info">Gece de aydınlık bir görünüm.</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_dark_info">Karanlıkta gözü yormaz.</string>
+    <string name="theme_system">Telefonla aynı</string>
+    <string name="theme_system_info">Telefonunun ayarını takip eder.</string>
+</resources>

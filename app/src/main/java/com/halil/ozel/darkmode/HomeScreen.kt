@@ -18,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -68,7 +70,7 @@ private fun Hero(selected: ThemeMode) {
             .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        ThemeIcon(selected.icon, size = 58)
+        ThemeIcon(selected.icon, size = 58, color = colors.onPrimaryContainer)
         Text(
             stringResource(R.string.headline),
             style = MaterialTheme.typography.headlineMedium,
@@ -88,6 +90,7 @@ private fun Hero(selected: ThemeMode) {
 private fun ThemeOption(mode: ThemeMode, selected: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val container by animateColorAsState(if (selected) colors.primaryContainer else colors.surfaceContainer)
+    val content = if (selected) colors.onPrimaryContainer else colors.onSurface
     Row(
         Modifier
             .fillMaxWidth()
@@ -99,18 +102,21 @@ private fun ThemeOption(mode: ThemeMode, selected: Boolean, onClick: () -> Unit)
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ThemeIcon(mode.icon, size = 44)
+        ThemeIcon(mode.icon, size = 44, color = content)
         Column(Modifier.weight(1f)) {
-            Text(stringResource(mode.label), fontWeight = FontWeight.Bold)
-            Text(stringResource(mode.info), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            Text(stringResource(mode.label), color = content, fontWeight = FontWeight.Bold)
+            Text(stringResource(mode.info), color = content, style = MaterialTheme.typography.bodyMedium)
         }
-        RadioButton(selected, onClick = null)
+        RadioButton(
+            selected,
+            onClick = null,
+            colors = RadioButtonDefaults.colors(selectedColor = content),
+        )
     }
 }
 
 @Composable
-private fun ThemeIcon(icon: Int, size: Int) {
-    val color = MaterialTheme.colorScheme.primary
+private fun ThemeIcon(icon: Int, size: Int, color: Color) {
     Icon(
         painterResource(icon),
         contentDescription = null,

@@ -6,7 +6,9 @@ A small Android app that switches between a light theme, a dark theme and the se
 
 ## Screenshots
 
-<!-- shots -->
+| Light | Dark |
+| :---: | :---: |
+| <img src="docs/screenshots/light.png" width="220" alt="Light"> | <img src="docs/screenshots/dark.png" width="220" alt="Dark"> |
 
 ## How it works
 
